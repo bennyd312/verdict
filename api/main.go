@@ -1,11 +1,11 @@
 package main
 
 import (
+	"api/history"
+	"api/internal"
+	"api/requestrun"
 	"log/slog"
 	"net/http"
-	"verdict/api/history"
-	"verdict/api/internal"
-	"verdict/api/requestrun"
 )
 
 func setupRoutes() {

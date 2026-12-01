@@ -1,0 +1,29 @@
+services:
+  api:
+    build:
+      context: ./api
+    ports:
+      - "8080:8080"
+    depends_on:
+      redis:
+        condition: service_healthy
+    command: ["/bin/main"]
+  redisque:
+    build:
+      context: ./redisque
+    ports:
+      - "8792:8792"
+    depends_on:
+      redis:
+        condition: service_healthy
+    command: ["/bin/main", "-port", "8792", "-redis-host", "redis" ,"-redis-port" ,"6379", "-host", "0.0.0.0"]
+  redis:
+    image: redis:alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
